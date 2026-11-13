@@ -1,8 +1,25 @@
 {
-  "files": [],
-  "references": [
-    {
-      "path": "./packages/next-sitemap"
-    }
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "strict": true,
+    "noImplicitAny": false,
+    "strictPropertyInitialization": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "outDir": "dist/esm",
+    "rootDir": "src",
+    "declarationDir": "dist/@types",
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/**/__tests__/**",
+    "src/__fixtures__/**"
   ]
 }

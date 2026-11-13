@@ -1,8 +1,4 @@
-.next
-public
 dist
-.vscode
-out
-.yarn
-.yarnrc.yml
-.contentlayer
+node_modules
+coverage
+bun.lock

@@ -1,37 +1,68 @@
 {
-  "name": "next-sitemap-workspace",
+  "name": "@sparkedhost/next-sitemap",
   "version": "1.0.0",
-  "main": "index.js",
-  "repository": "https://github.com/iamvishnusankar/next-sitemap.git",
-  "author": "Vishnu Sankar",
-  "license": "MIT",
-  "private": true,
+  "description": "Sitemap generator for Next.js App Router",
   "type": "module",
-  "workspaces": {
-    "packages": [
-      "packages/*",
-      "examples/*",
-      "docs"
-    ]
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/@types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/@types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "nextjs",
+    "next",
+    "sitemap",
+    "seo",
+    "react"
+  ],
+  "license": "MIT",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "next-sitemap": "./bin/next-sitemap.mjs",
+    "next-sitemap-cjs": "./bin/next-sitemap.cjs"
   },
   "scripts": {
-    "clean": "tsc --build --clean",
+    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc && tsc -p tsconfig.cjs.json && node scripts/finalize-build.mjs",
+    "test": "bun test",
     "dev:test": "bun test --watch",
-    "dev:tsc": "tsc --build --watch",
-    "build": "turbo run deploy --force",
-    "test": "bun test --ci --coverage --verbose",
-    "lint": "eslint .",
-    "prettier:check": "prettier --check \"**/*.{js,mjs,cjs,jsx,json,ts,tsx,md,mdx,css,html,yml,yaml,scss,less,graphql,graphqls,gql}\"",
-    "format": "prettier --write \"**/*.{js,mjs,cjs,jsx,json,ts,tsx,md,mdx,css,html,yml,yaml,scss,less,graphql,graphqls,gql}\""
+    "dev:tsc": "tsc --watch",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "prettier:check": "prettier --check .",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@next/env": "^13.5.6",
+    "fast-glob": "^3.3.1",
+    "minimist": "^1.2.8"
+  },
+  "peerDependencies": {
+    "next": "*"
   },
   "devDependencies": {
-    "@corex/workspace": "^4.0.43",
+    "@types/bun": "^1.0.0",
+    "@types/minimist": "^1.2.5",
+    "@types/node": "^18.17.0",
     "@typescript-eslint/eslint-plugin": "^6.9.1",
     "@typescript-eslint/parser": "^6.9.1",
     "eslint": "^8.52.0",
-    "eslint-config-next": "^14.0.0",
     "fast-xml-parser": "^4.3.2",
     "prettier": "^3.0.3",
-    "turbo": "^1.10.16"
+    "typescript": "^5.2.2"
   }
 }
