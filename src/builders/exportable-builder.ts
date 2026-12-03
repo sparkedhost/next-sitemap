@@ -43,9 +43,13 @@ export class ExportableBuilder {
    * Register sitemap index files
    */
   async registerIndexSitemap() {
+    const lastmod = this.config.autoLastmod
+      ? new Date().toISOString()
+      : undefined
+
     // Get generated sitemap list
     const sitemaps = [
-      ...this.generatedSitemaps(),
+      ...this.generatedSitemaps().map((loc) => ({ loc, lastmod })),
       // Include additionalSitemaps provided via robots.txt options
       ...(this.config?.robotsTxtOptions?.additionalSitemaps ?? []),
     ]

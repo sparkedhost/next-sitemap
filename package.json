@@ -32,8 +32,8 @@
     "access": "public"
   },
   "bin": {
-    "next-sitemap": "./bin/next-sitemap.mjs",
-    "next-sitemap-cjs": "./bin/next-sitemap.cjs"
+    "next-sitemap": "bin/next-sitemap.mjs",
+    "next-sitemap-cjs": "bin/next-sitemap.cjs"
   },
   "scripts": {
     "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\"",

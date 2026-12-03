@@ -19,3 +19,18 @@ test('App Router sitemap helpers return XML Responses with custom headers', asyn
   )
   expect(Object.keys(api).filter((name) => name.endsWith('Legacy'))).toEqual([])
 })
+
+test('server-side sitemap index supports child sitemap modification times', async () => {
+  const index = await api.getServerSideSitemapIndex(
+    [
+      { loc: 'https://example.com/sitemap-0.xml', lastmod: '2024-08-15' },
+      'https://example.com/sitemap-1.xml',
+    ],
+    { 'Cache-Control': 'max-age=60' },
+  )
+
+  expect(index.headers.get('Cache-Control')).toBe('max-age=60')
+  expect(await index.text()).toContain(
+    '<sitemap><loc>https://example.com/sitemap-0.xml</loc><lastmod>2024-08-15</lastmod></sitemap>',
+  )
+})

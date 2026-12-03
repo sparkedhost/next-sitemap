@@ -128,7 +128,7 @@ export interface IConfig {
   robotsTxtOptions?: IRobotsTxt
 
   /**
-   * Add <lastmod/> property.
+   * Add <lastmod/> to URL entries and generated sitemap entries in the index.
    * @default true
    */
   autoLastmod?: boolean
@@ -267,6 +267,12 @@ export type IVideoEntry = {
   }
   live?: boolean
   tag?: string
+}
+
+/** A child sitemap and its modification time in W3C Datetime format. */
+export type ISitemapIndexField = {
+  loc: string
+  lastmod?: string
 }
 
 export type ISitemapField = {

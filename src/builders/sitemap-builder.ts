@@ -3,6 +3,7 @@ import type {
   IGoogleNewsEntry,
   IImageEntry,
   ISitemapField,
+  ISitemapIndexField,
   IVideoEntry,
 } from '../interface.js'
 import { entityEscapedUrl } from '../utils/url.js'
@@ -26,11 +27,16 @@ export class SitemapBuilder {
    * @param allSitemaps
    * @returns
    */
-  buildSitemapIndexXml(allSitemaps: string[]) {
+  buildSitemapIndexXml(allSitemaps: (string | ISitemapIndexField)[]) {
     return [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...(allSitemaps?.map((x) => `<sitemap><loc>${x}</loc></sitemap>`) ?? []),
+      ...(allSitemaps?.map((x) => {
+        const { loc, lastmod } = typeof x === 'string' ? { loc: x } : x
+        return `<sitemap><loc>${entityEscapedUrl(loc)}</loc>${
+          lastmod ? `<lastmod>${entityEscapedUrl(lastmod)}</lastmod>` : ''
+        }</sitemap>`
+      }) ?? []),
       '</sitemapindex>',
     ].join('\n')
   }
